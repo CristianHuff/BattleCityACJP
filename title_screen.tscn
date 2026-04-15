@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cy60pr54cbpko"]
+
+[ext_resource type="Texture2D" uid="uid://x2cjax0uep7n" path="res://Assets/bg2.png" id="1_ig5kc"]
+[ext_resource type="Texture2D" uid="uid://dblje6bp6adgx" path="res://icon.svg" id="2_05l2w"]
+[ext_resource type="Theme" uid="uid://doe7mymckfdqi" path="res://defaultBtn.tres" id="3_ig5kc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_05l2w"]
+
+[node name="TitleScreen" type="Control" unique_id=1745835766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg" type="TextureRect" parent="." unique_id=1650092453]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_ig5kc")
+expand_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1602018056]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=441990062]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1205323767]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=443698976]
+layout_mode = 2
+texture = ExtResource("2_05l2w")
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=964883555]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_05l2w")
+
+[node name="start_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1201912562]
+layout_mode = 2
+theme = ExtResource("3_ig5kc")
+text = "Start"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=202521368]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_05l2w")
+
+[node name="credits_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1986402854]
+layout_mode = 2
+theme = ExtResource("3_ig5kc")
+text = "Credits"
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1378450225]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_05l2w")
+
+[node name="quit_btn" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=421244831]
+layout_mode = 2
+theme = ExtResource("3_ig5kc")
+text = "Quit game"
+
+[node name="mochi" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1657229584]
+layout_mode = 2
