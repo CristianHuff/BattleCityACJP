@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://pfqmrux64r6j"]
+
+[node name="MainMenu" type="Node2D" unique_id=836042267]
+
+[node name="MainCam" type="Camera2D" parent="." unique_id=1613940127]
+position = Vector2(0, 2)
