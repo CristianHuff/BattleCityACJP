@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BattleCityACJP"
-run/main_scene="uid://pfqmrux64r6j"
+run/main_scene="uid://cfdi6x376if7d"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -59,6 +59,7 @@ shoot={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

@@ -1,40 +1,17 @@
 [gd_scene format=3 uid="uid://n8msqqoc5crx"]
 
-[ext_resource type="Script" uid="uid://c0yri1225rutf" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://cijx17t6btaeq" path="res://Assets/BattleCity2.png" id="1_v0iea"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(16, 16)
 
-[node name="Player" type="Area2D" unique_id=2114549694]
-script = ExtResource("1_cvnsp")
+[node name="Player" type="Area2D" unique_id=1685823395]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=354728926]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1641493532]
+position = Vector2(-1, 0)
 texture = ExtResource("1_v0iea")
 region_enabled = true
 region_rect = Rect2(1, 2, 13, 13)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=140918694]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=6029836]
 shape = SubResource("RectangleShape2D_cvnsp")
-
-[node name="RayCasts" type="Node2D" parent="." unique_id=1092711253]
-
-[node name="Front" type="Node2D" parent="RayCasts" unique_id=727579757]
-
-[node name="CenterRayCast" type="RayCast2D" parent="RayCasts/Front" unique_id=1728492807]
-target_position = Vector2(0, -8)
-collision_mask = 2
-
-[node name="LeftCast" type="RayCast2D" parent="RayCasts/Front" unique_id=1309823144]
-position = Vector2(-6, 0)
-target_position = Vector2(0, -8)
-collision_mask = 2
-
-[node name="RightRayCast" type="RayCast2D" parent="RayCasts/Front" unique_id=1145905258]
-position = Vector2(6, 0)
-target_position = Vector2(0, -8)
-collision_mask = 2
-
-[node name="Right" type="Node2D" parent="RayCasts" unique_id=79797216]
-
-[node name="Left" type="Node2D" parent="RayCasts" unique_id=1435531744]
