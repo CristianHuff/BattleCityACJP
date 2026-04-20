@@ -1,17 +1,70 @@
 [gd_scene format=3 uid="uid://n8msqqoc5crx"]
 
+[ext_resource type="Script" uid="uid://c1ecvddsbl1k1" path="res://Scenes/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://cijx17t6btaeq" path="res://Assets/BattleCity2.png" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://b6l17t0mufpng" path="res://Scripts/shooting_system.gd" id="3_6t5aa"]
+
+[sub_resource type="GDScript" id="GDScript_6t5aa"]
+script/source = "extends Sprite2D
+
+
+"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
 size = Vector2(16, 16)
 
 [node name="Player" type="Area2D" unique_id=1685823395]
+script = ExtResource("1_cvnsp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1641493532]
-position = Vector2(-1, 0)
 texture = ExtResource("1_v0iea")
 region_enabled = true
 region_rect = Rect2(1, 2, 13, 13)
+script = SubResource("GDScript_6t5aa")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=6029836]
+visible = false
 shape = SubResource("RectangleShape2D_cvnsp")
+
+[node name="RayCasts" type="Node2D" parent="." unique_id=2105254325]
+visible = false
+
+[node name="Front" type="Node2D" parent="RayCasts" unique_id=1491967632]
+
+[node name="CenterRayCast" type="RayCast2D" parent="RayCasts/Front" unique_id=1561366349]
+target_position = Vector2(0, -8)
+collision_mask = 2
+
+[node name="LeftRayCast" type="RayCast2D" parent="RayCasts/Front" unique_id=1651326570]
+position = Vector2(-6, 0)
+target_position = Vector2(0, -8)
+collision_mask = 2
+
+[node name="RightRayCast" type="RayCast2D" parent="RayCasts/Front" unique_id=925781743]
+position = Vector2(6, 0)
+target_position = Vector2(0, -8)
+collision_mask = 2
+
+[node name="Left" type="Node2D" parent="RayCasts" unique_id=1496015739]
+
+[node name="LeftSideEndRayCast" type="RayCast2D" parent="RayCasts/Left" unique_id=1290000008]
+position = Vector2(-4, 7)
+target_position = Vector2(-4, 0)
+
+[node name="LeftSideStartRayCast" type="RayCast2D" parent="RayCasts/Left" unique_id=856083075]
+position = Vector2(-4, -7)
+target_position = Vector2(-4, 0)
+
+[node name="Right" type="Node2D" parent="RayCasts" unique_id=2018256917]
+
+[node name="RightSideEndRayCast" type="RayCast2D" parent="RayCasts/Right" unique_id=1651364958]
+position = Vector2(5, 7)
+target_position = Vector2(3, 0)
+
+[node name="RightSideStartRayCast" type="RayCast2D" parent="RayCasts/Right" unique_id=1332780507]
+position = Vector2(5, -7)
+target_position = Vector2(3, 0)
+
+[node name="ShootingSystem" type="Marker2D" parent="." unique_id=964832847]
+position = Vector2(0, -5.5)
+script = ExtResource("3_6t5aa")
