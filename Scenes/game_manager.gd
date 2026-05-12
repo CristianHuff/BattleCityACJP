@@ -1,6 +1,5 @@
 extends Node
 
-
 @export
 var player_lives: int = 3
 
@@ -11,10 +10,10 @@ var player_lives: int = 3
 @export var armored_tank_points = 400
 @export_group("")
 
-var small_tank_destroyed: int = 0
-var fast_tank_destroyed:int = 0
-var big_tank_destroyed:int = 0
-var armored_tank_destroyed:int = 0
+var small_tank_destroyed = 100
+var fast_tank_destroyed = 200
+var big_tank_destroyed = 300
+var armored_tank_destroyed = 400
 
 var stage_number: int = 1
 var player_score: int = 0

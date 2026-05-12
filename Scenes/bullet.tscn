@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://db16c8x1307u5"]
+
+[ext_resource type="Script" uid="uid://dmon6duqfnqxr" path="res://Scripts/bullet.gd" id="1_oduel"]
+[ext_resource type="Texture2D" uid="uid://cijx17t6btaeq" path="res://Assets/BattleCity2.png" id="2_ycag2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6afsh"]
+size = Vector2(3, 4)
+
+[node name="Bullet" type="Area2D" unique_id=111845818]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_oduel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1741686413]
+texture = ExtResource("2_ycag2")
+region_enabled = true
+region_rect = Rect2(22, 70, 3, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=742114517]
+shape = SubResource("RectangleShape2D_6afsh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
